@@ -39,6 +39,26 @@ export class HostController {
     return res.json(host);
   };
 
+ findByPatrimonio = async (req: Request, res: Response) => {
+  const patrimonio = req.params.patrimonio as string;
+
+  if (!patrimonio)
+    return res.status(400).json({ error: "Patrimônio obrigatório" });
+
+  const host = await this.repo.findOne({
+    where: { patrimonio },
+    relations: ["address"],
+  });
+
+  if (!host) return res.status(404).json({ error: "Not found" });
+
+  return res.json(host);
+};
+
+
+
+
+
   update = async (req: Request, res: Response) => {
     const id = Number(req.params.id);
     const { addressId, ...hostData } = req.body;
